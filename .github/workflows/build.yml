@@ -1,0 +1,11 @@
+name: build
+on:
+  push:
+  pull_request:
+jobs:
+  gxx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run
+        run: g++ -std=c++17 src/main.cpp src/studio.cpp -o HelloCpp && ./HelloCpp
